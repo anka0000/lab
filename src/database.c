@@ -124,7 +124,7 @@ void otobrajenie_tours(Database* db) {
 
 
 void udalenie_tour_by_index(Database* db, int index) {
-    if (!db  index < 1  index > db->count) {
+    if (!db || index < 1 || index > db->count) {
         printf("Неверный индекс!\n");
         return;
     }
@@ -199,7 +199,7 @@ void udalenie_tour(Database* db) {
 
     int index;
     printf("\nВведите номер тура для удаления: ");
-    while (scanf("%d", &index) != 1  index < 1  index > db->count) {
+    while (scanf("%d", &index) != 1 || index < 1 || index > db->count) {
         printf("Неверный номер! Введите число от 1 до %d: ", db->count);
         while (getchar() != '\n');
     }
@@ -218,7 +218,7 @@ void redaktirovanie_tour(Database* db) {
 
     int index;
     printf("\nВведите номер тура для редактирования: ");
-    while (scanf("%d", &index) != 1  index < 1  index > db->count) {
+    while (scanf("%d", &index) != 1 || index < 1 || index > db->count) {
         printf("Неверный номер! Введите число от 1 до %d: ", db->count);
         while (getchar() != '\n');
     }
